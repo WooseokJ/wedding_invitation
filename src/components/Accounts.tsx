@@ -19,6 +19,21 @@ async function copyAccountNumber(number: string) {
   }
 }
 
+function createTossTransferUrl(bank: string, accountNumber: string) {
+  const tossBankName =
+    bank === "우은행" || bank === "우리은행"
+      ? "우리"
+      : bank === "신한은행"
+        ? "신한"
+        : bank === "농협은행"
+          ? "농협"
+          : bank === "SC제일은행"
+            ? "SC제일"
+            : bank.replace(/은행$/, "");
+
+  return `supertoss://send?bank=${encodeURIComponent(tossBankName)}&accountNo=${encodeURIComponent(accountNumber)}`;
+}
+
 export function Accounts() {
   const [openGroups, setOpenGroups] = useState<Set<string>>(() => new Set());
 
@@ -70,14 +85,28 @@ export function Accounts() {
                                 {account.number}
                               </p>
                             </div>
-                            <button
-                              type="button"
-                              onClick={() => void copyAccountNumber(account.number)}
-                              className="flex shrink-0 items-center gap-1.5 rounded-[6px] border border-hair px-3 py-2 text-xs text-ink transition-colors hover:border-brass hover:bg-brass hover:text-paper"
-                            >
-                              <Copy aria-hidden="true" className="size-3.5" />
-                              복사
-                            </button>
+                            <div className="flex shrink-0 flex-col gap-2 sm:flex-row">
+                              <button
+                                type="button"
+                                onClick={() => void copyAccountNumber(account.number)}
+                                className="flex items-center justify-center gap-1.5 rounded-[6px] border border-hair px-3 py-2 text-xs text-ink transition-colors hover:border-brass hover:bg-brass hover:text-paper"
+                              >
+                                <Copy aria-hidden="true" className="size-3.5" />
+                                복사
+                              </button>
+                              <a
+                                href={createTossTransferUrl(account.bank, account.number)}
+                                className="flex items-center justify-center gap-1.5 rounded-[6px] border border-hair px-3 py-2 text-xs text-ink transition-colors hover:border-brass hover:bg-brass hover:text-paper"
+                              >
+                                <img
+                                  src="/toss-app-icon.png"
+                                  alt=""
+                                  aria-hidden="true"
+                                  className="size-5 rounded-[5px]"
+                                />
+                                토스
+                              </a>
+                            </div>
                           </div>
                         </article>
                       </Reveal>
