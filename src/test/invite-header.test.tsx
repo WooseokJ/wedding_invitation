@@ -9,12 +9,12 @@ describe("InviteHeader fortune pocket", () => {
     vi.restoreAllMocks();
   });
 
-  it("opens a random fortune after five clicks on the wedding title", async () => {
+  it("opens a random fortune after two clicks on the wedding title", async () => {
     vi.spyOn(Math, "random").mockReturnValue(0);
     render(<InviteHeader />);
 
     const weddingTitle = screen.getByRole("link", { name: /Wedding of 우석 · 소현/ });
-    for (let click = 0; click < 4; click += 1) {
+    for (let click = 0; click < 1; click += 1) {
       fireEvent.click(weddingTitle);
       expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
     }

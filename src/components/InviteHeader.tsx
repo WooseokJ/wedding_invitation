@@ -9,6 +9,8 @@ const links = [
   { href: "#guestbook", label: "방명록" },
 ];
 
+const FORTUNE_CLICK_COUNT = 3;
+
 export function InviteHeader() {
   const audioRef = useRef<HTMLAudioElement>(null);
   const fortuneClickCount = useRef(0);
@@ -18,7 +20,7 @@ export function InviteHeader() {
 
   function handleFortuneClick() {
     fortuneClickCount.current += 1;
-    if (fortuneClickCount.current < 5) return;
+    if (fortuneClickCount.current < FORTUNE_CLICK_COUNT) return;
 
     fortuneClickCount.current = 0;
     const messages = wedding.fortunePocket.messages;
