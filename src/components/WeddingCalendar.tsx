@@ -74,11 +74,11 @@ export function WeddingCalendar() {
         <Reveal>
           <p className="eyebrow">예식 날짜</p>
           <h2 className="mt-4 font-display text-3xl font-bold text-balance text-ink">
-            {wedding.date.year}년 {wedding.date.month}월 {wedding.date.day}일
+            {wedding.date.year}년 {wedding.date.month}월 {wedding.date.day}일 {wedding.date.hourLabel}
           </h2>
-          <p className="mt-4 font-display text-3xl font-bold text-balance text-ink">
-            {wedding.date.weekday} {wedding.date.hourLabel}
-          </p>
+          {/* <p className="mt-4 font-display text-3xl font-bold text-balance text-ink">
+            {wedding.date.weekday}요일 {wedding.date.hourLabel}
+          </p> */}
           <DayCounter />
         </Reveal>
 

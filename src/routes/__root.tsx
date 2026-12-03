@@ -85,7 +85,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       {
         name: "description",
         content:
-          "2027년 2월 14일 일요일 낮 12시, 서울 잠실 올림픽공원 올림픽홀. 두 사람의 시작을 함께해 주세요.",
+          "2027년 2월 14일(일) 12시, 서울 잠실 올림픽공원 올림픽홀. 두 사람의 시작을 함께해 주세요.",
       },
       { name: "author", content: "" },
       { property: "og:title", content: "" },
