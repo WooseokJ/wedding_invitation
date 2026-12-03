@@ -74,7 +74,7 @@ export const wedding = {
     weekday: "일",
     hourLabel: "12시",
     hangul: "",
-    numeric: "2027.02.14.",
+    numeric: "2027.02.14",
   },
 
   rsvpDeadline: { iso: "", label: "" },
@@ -149,4 +149,4 @@ export const wedding = {
 export type Wedding = typeof wedding;
 
 /** Short Korean date line used in several places. */
-export const dateLine = `${wedding.date.numeric} (${wedding.date.weekday}) ${wedding.date.hourLabel}`;
+export const dateLine = `${wedding.date.numeric}(${wedding.date.weekday}) ${wedding.date.hourLabel}`;
