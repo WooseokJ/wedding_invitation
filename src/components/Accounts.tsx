@@ -21,7 +21,7 @@ async function copyAccountNumber(number: string) {
 
 function createTossTransferUrl(bank: string, accountNumber: string) {
   const tossBankName =
-    bank === "우은행" || bank === "우리은행"
+    bank === "우리은행"
       ? "우리"
       : bank === "신한은행"
         ? "신한"
