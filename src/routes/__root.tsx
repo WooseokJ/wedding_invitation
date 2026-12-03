@@ -13,6 +13,7 @@ import { Toaster } from "sonner";
 
 import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
+import { dateLine, wedding } from "../lib/wedding";
 
 function NotFoundComponent() {
   return (
@@ -84,14 +85,13 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { title: "우석 · 소현 — Wedding Invitation" },
       {
         name: "description",
-        content:
-          "2027년 2월 14일(일) 12시, 서울 잠실 올림픽공원 올림픽홀. 두 사람의 시작을 함께해 주세요.",
+        content: `${dateLine}, 서울 잠실 ${wedding.venue.park} ${wedding.venue.hall}. 두 사람의 시작을 함께해 주세요.`,
       },
       { name: "author", content: "" },
       { property: "og:title", content: "" },
       {
         property: "og:description",
-        content: "",
+        content: `${dateLine} 서울 잠실 ${wedding.venue.park} ${wedding.venue.hall}`,
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },

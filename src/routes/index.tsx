@@ -27,7 +27,7 @@ export const Route = createFileRoute("/")({
       { property: "og:title", content: `${wedding.groom.first} · ${wedding.bride.first}의 혼례` },
       {
         property: "og:description",
-        content: `${dateLine} · 서울 잠실 ${wedding.venue.park} ${wedding.venue.hall}`,
+        content: `${dateLine} 서울 잠실 ${wedding.venue.park} ${wedding.venue.hall}`,
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },

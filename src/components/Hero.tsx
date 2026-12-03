@@ -41,7 +41,7 @@ export function Hero() {
             {date.numeric} ({date.weekday}) {date.hourLabel}
           </p>
           <p className="opening-detail mt-2 text-[1.05rem] text-ink [animation-delay:1580ms]">
-            서울 잠실 · {venue.park} {venue.hall}
+            서울 잠실 {venue.park} {venue.hall}
           </p>
         </div>
 
