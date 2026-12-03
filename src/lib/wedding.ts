@@ -74,7 +74,7 @@ export const wedding = {
     weekday: "일",
     hourLabel: "12시",
     hangul: "",
-    numeric: "2027. 02. 14",
+    numeric: "2027.02.14.",
   },
 
   rsvpDeadline: { iso: "", label: "" },
