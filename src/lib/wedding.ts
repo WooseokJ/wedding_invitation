@@ -12,7 +12,7 @@ export const wedding = {
     enterLabel: "초대장 열기",
   },
   fortunePocket: {
-    hint: "두 번 누르면 행운 주머니가 열려요.",
+    hint: "두 번 누르면 행운 주머니가 열려요. ",
     eyebrow: "A LITTLE FORTUNE",
     title: "오늘의 행운",
     messages: [
